@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+app=$(/usr/bin/readlink -f -- "$0")
+app=${app%/*}
+runtime=$app/runtime
+program=$runtime/usr/lib/libreoffice/program
+triplet=$(cat "$app/multiarch")
+
+export LD_LIBRARY_PATH=$program:$runtime/usr/lib/$triplet
+export LOCPATH=$runtime/usr/lib/locale
+export LC_ALL=C.UTF-8
+export SAL_USE_VCLPLUGIN=svp
+export FONTCONFIG_FILE=$app/fonts.conf
+export FONTCONFIG_PATH=$app
+export XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}/doc-a4
+
+cd "$app"
+exec "$program/oosplash" "$@"

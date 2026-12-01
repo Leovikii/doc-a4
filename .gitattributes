@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+packaging/*.sh text eol=lf
+packaging/doc-a4 text eol=lf
+packaging/writer text eol=lf

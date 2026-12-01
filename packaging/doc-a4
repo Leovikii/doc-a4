@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+app=$(/usr/bin/readlink -f -- "$0")
+app=${app%/*}
+runtime=$app/runtime
+triplet=$(cat "$app/multiarch")
+
+export _DOC_A4_WORKING_DIRECTORY=$PWD
+export _DOC_A4_BUNDLED_WRITER=$app/writer
+export LD_LIBRARY_PATH=$runtime/usr/lib/$triplet
+export LOCPATH=$runtime/usr/lib/locale
+export LC_ALL=C.UTF-8
+export PYTHONHOME=$runtime/usr
+export PYTHONPATH=$runtime/usr/lib/python3/dist-packages
+unset PYTHONSTARTUP PYTHONINSPECT PYTHONPLATLIBDIR PYTHONUSERBASE
+
+cd "$app"
+exec "$runtime/usr/bin/python3.13" -B -s -P "$app/docx_a4.py" "$@"
