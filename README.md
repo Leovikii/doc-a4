@@ -39,4 +39,15 @@ python3 packaging/build.py arm64 "$work/archives" dist
 
 将以上两个命令的 `arm64` 换成 `amd64` 可构建 WSL 回归用的包。包内的 `runtime-packages.tsv` 记录每个组件的版本、架构和 SHA-256，第三方版权信息随各组件保留。转换时使用包内的动态加载器和库。
 
+## 回归测试
+
+在装有 PyMuPDF 的环境中运行。单元测试现场生成裁切线样例。PDF 检查脚本验证横向 A4、裁切线和背面留白，传入 `--baseline` 可逐页对比同名 PDF 的渲染结果。
+
+```sh
+python3 -m unittest discover -s tests
+python3 tests/verify_pdfs.py "/路径/待检查 PDF 目录" --baseline "/路径/参考 PDF 目录"
+```
+
+## 许可证
+
 项目使用 GPL-3.0。归档中的第三方包来自 [Debian](https://deb.debian.org/debian/) 和 [Debian 安全仓库快照](https://snapshot.debian.org/archive/debian-security/20261127T000000Z/)。
